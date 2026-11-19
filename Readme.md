@@ -3,8 +3,8 @@
 ## 介绍
 
 &emsp;&emsp;ChargeLimiter(CL)是针对iOS开发的AlDente替代工具,适用于长时间过充情况下保护电池健康度.  
-&emsp;&emsp;支持有根越狱(???-arm.deb)/无根越狱(???-arm64.deb )/巨魔(???.tipa),目前支持iOS12-17.0(注意: 巨魔环境下安装新版之前请先卸载旧版)
-&emsp;&emsp;测试过的环境: iPhone6/7+iOS12/13 Checkra1n/Unc0ver/Odyssey; iPhone7/X/11+iOS15/16 Palera1n/Dopamine/TrollStore.  
+&emsp;&emsp;支持有根越狱(???-arm.deb)/无根越狱(???-arm64.deb )/RootHide越狱(???-roothide_arm64.deb)/巨魔(???.tipa),目前支持iOS12-17.0(注意: 巨魔环境下安装新版之前请先卸载旧版)
+&emsp;&emsp;测试过的环境: iPhone6/7+iOS12/13 Checkra1n/Unc0ver/Odyssey; iPhone7/X/11+iOS15/16 Palera1n/Dopamine/Dopamine-RootHide/TrollStore.  
 &emsp;&emsp;v1.4.1功能可以满足大多数用户需求，v1.5兼容不支持停充的电池，v1.6兼容充电电流过大的电池, v1.7兼容SBC    
 &emsp;&emsp;CL是开放式项目,如果有兴趣参与或者对CL有建议的的欢迎参提交代码.    
 &emsp;&emsp;CL纯属偶然兴趣而开发,CL的完美运行强依赖软硬件环境, 作者没有义务保证每个人都完美使用.   如果你的软硬件环境不兼容则不建议使用.    
@@ -344,6 +344,14 @@ curl http://localhost:1230 -d '{"api":"get_conf","key":"enable"}' -H "content-ty
 * 调试WebUI, https://github.com/lich4/inspectorplus
 * TrollStore快速安装, https://github.com/lich4/TrollStoreRemoteHelper
 
+### Dopamine RootHide 适配说明 (针对 iPhone X / iOS 16.7.x 等)
+
+* **兼容性说明**：iPhone X (A11 / arm64) 在 iOS 16.7.x 无法使用 TrollStore，必须使用越狱版。经适配后，Dopamine RootHide 环境完全支持硬件级充放电控制。
+* **为什么普通无根包不生效？**：RootHide 环境为了极致防越狱检测，完全摒弃了 `/var/jb` 固定路径，采用随机命名的应用容器路径（`jbroot`）。原版无根 DEB 中 LaunchDaemon 配置与脚本硬编码了 `/var/jb`，导致后台守护服务无法启动，App 进界面后卡死在启动图。
+* **RootHide 专用包安装**：直接安装适配后的 `packages/ChargeLimiter_1.7_roothide_arm64.deb`（可通过 Sileo-RootHide 或 Filza 安装）。
+* **一键打包**：在仓库根目录执行 `./build_roothide_deb.sh` 即可一键生成适用于 Dopamine RootHide 的 DEB 安装包。
+* **Theos 源码编译**：使用 `theos-roothide`，执行 `make -f MakefileRoothide package`。
+
 &emsp;&emsp;增加新语言: 修改`www/lang.json` `www/help_en.md`并提交到github或我这.
 
 ## 感谢
@@ -359,9 +367,9 @@ curl http://localhost:1230 -d '{"api":"get_conf","key":"enable"}' -H "content-ty
 
 ChargeLimiter(CL) is inspired by MacOS version AlDente, used to prevent iDevice from getting overcharged, which will cause damage to the battery.     
 
-Support Rootful Jailbreak(???-arm.deb)/Rootless Jailbreak(???-arm64.deb)/TrollStore(???.tipa). Currently support iOS12-17.0(Notice: For TrollStore, Please uninstall older version CL before installing a newer one)       
+Support Rootful Jailbreak(???-arm.deb)/Rootless Jailbreak(???-arm64.deb)/RootHide Jailbreak(???-roothide_arm64.deb)/TrollStore(???.tipa). Currently support iOS12-17.0(Notice: For TrollStore, Please uninstall older version CL before installing a newer one)       
 
-Tested on iPhone6/7+iOS12/13 Checkra1n/Unc0ver/Odyssey; iPhone7/X/11+iOS15/16 Palera1n/Dopamine/TrollStore.   
+Tested on iPhone6/7+iOS12/13 Checkra1n/Unc0ver/Odyssey; iPhone7/X/11+iOS15/16 Palera1n/Dopamine/Dopamine-RootHide/TrollStore.   
 
 v1.4.1 is for most users; v1.5 is for batteries not support ChargeInhibit; v1.6 is for batteries with too large amperage during charging.    
 

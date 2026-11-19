@@ -360,8 +360,11 @@ int getJBType() {
     Dl_info di;
     dladdr((void*)getJBType, &di);
     NSString* path = @(di.dli_fname);
+    if (getenv("JBROOT") != NULL || [path containsString:@".jbroot-"]) {
+        return JBTYPE_ROOTHIDE;
+    }
     if ([path hasPrefix:@"/Applications"]) {
-        return JBTYPE_ROOT; // may be roothide for daemon
+        return JBTYPE_ROOT;
     }
     if ([path hasPrefix:@"/private"]) {
         path = [path substringFromIndex:8];
