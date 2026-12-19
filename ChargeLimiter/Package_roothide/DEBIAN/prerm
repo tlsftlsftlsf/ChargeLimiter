@@ -1,10 +1,16 @@
-#!/bin/bash
+#!/bin/sh
 
-# 卸载前重置充电状态并注销服务
-/Applications/ChargeLimiter.app/ChargeLimiterDaemon reset 2>/dev/null || true
+# 仅彻底卸载时重置充电状态
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    /Applications/ChargeLimiter.app/ChargeLimiterDaemon reset 2>/dev/null || true
+fi
+
 launchctl unload /Library/LaunchDaemons/chaoge.ChargeLimiter.plist 2>/dev/null || true
 killall -9 ChargeLimiter ChargeLimiterDaemon 2>/dev/null || true
 
-uicache -p /Applications/ChargeLimiter.app 2>/dev/null || uicache mobile 2>/dev/null || true
+# 仅彻底卸载时在文件移除前注销桌面图标
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    uicache -u /Applications/ChargeLimiter.app 2>/dev/null || true
+fi
 
 exit 0

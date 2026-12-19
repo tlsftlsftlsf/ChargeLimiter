@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # RootHide 根目录即为 jbroot
 chown -R root:wheel /Applications/ChargeLimiter.app
@@ -10,6 +10,6 @@ launchctl unload /Library/LaunchDaemons/chaoge.ChargeLimiter.plist 2>/dev/null |
 launchctl load /Library/LaunchDaemons/chaoge.ChargeLimiter.plist 2>/dev/null || true
 
 # 刷新图标缓存
-uicache -p /Applications/ChargeLimiter.app 2>/dev/null || uicache mobile 2>/dev/null || true
+uicache -p /Applications/ChargeLimiter.app 2>/dev/null || true
 
 exit 0

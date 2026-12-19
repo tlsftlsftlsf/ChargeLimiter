@@ -1,10 +1,10 @@
 Package: chaoge.ChargeLimiter
 Name: ChargeLimiter
-Version: 1.7
+Version: 1.7-1
 Description: ChargeLimiter for Dopamine RootHide (iOS 12-16.7.x, A11/iPhone X compatible)
 Section: Applications
 Depends: firmware (>= 5.0)
 Priority: optional
-Architecture: iphoneos-arm64
+Architecture: iphoneos-arm64e
 Author: chaoge
 Maintainer: chaoge
